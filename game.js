@@ -29,6 +29,17 @@ const ctx = canvas.getContext("2d");
 
 let lastTime = null;
 
+function createBlocks() {
+  return ROW_COLORS.flatMap((color, row) =>
+    Array.from({ length: BLOCK.columns }, (_, column) => ({
+      x: BLOCK.left + column * BLOCK.width,
+      y: BLOCK.top + row * BLOCK.height,
+      color,
+      alive: true,
+    })),
+  );
+}
+
 function movePaddle(x) {
   state.paddle.x = Math.max(0, Math.min(x, CANVAS_WIDTH - PADDLE.width));
 }
@@ -127,6 +138,10 @@ function update(dt) {
 
 function draw() {
   ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+  for (const block of state.blocks) {
+    if (!block.alive) continue;
+    drawSprite(ctx, `block_${block.color}`, block.x, block.y, BLOCK.width, BLOCK.height);
+  }
   drawSprite(ctx, "paddle", state.paddle.x, PADDLE.y, PADDLE.width, PADDLE.height);
   drawSprite(ctx, "ball", state.ball.x, state.ball.y, BALL.size, BALL.size);
 }
@@ -140,4 +155,5 @@ function loop(time) {
   requestAnimationFrame(loop);
 }
 
+state.blocks = createBlocks();
 loadSpritesheet(() => requestAnimationFrame(loop));
