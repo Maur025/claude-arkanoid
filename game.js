@@ -78,6 +78,46 @@ function bounceOnPaddle() {
   ball.vy = -BALL.speed * Math.cos(angle);
 }
 
+// Cuánto se solapan la bola y un bloque en cada eje (0 si no se tocan)
+function getOverlap(block) {
+  const ball = state.ball;
+  const x = Math.min(ball.x + BALL.size, block.x + BLOCK.width) - Math.max(ball.x, block.x);
+  const y = Math.min(ball.y + BALL.size, block.y + BLOCK.height) - Math.max(ball.y, block.y);
+  return { x: Math.max(0, x), y: Math.max(0, y) };
+}
+
+function bounceOnBlocks() {
+  // Solo un bloque por frame: el que más superficie comparte con la bola
+  let hit = null;
+  let hitOverlap = null;
+  let hitArea = 0;
+
+  for (const block of state.blocks) {
+    if (!block.alive) continue;
+    const overlap = getOverlap(block);
+    const area = overlap.x * overlap.y;
+    if (area > hitArea) {
+      hit = block;
+      hitOverlap = overlap;
+      hitArea = area;
+    }
+  }
+
+  if (!hit) return;
+  hit.alive = false;
+
+  const ball = state.ball;
+  if (hitOverlap.x < hitOverlap.y) {
+    const fromLeft = ball.x + BALL.size / 2 < hit.x + BLOCK.width / 2;
+    ball.x = fromLeft ? hit.x - BALL.size : hit.x + BLOCK.width;
+    ball.vx = Math.abs(ball.vx) * (fromLeft ? -1 : 1);
+  } else {
+    const fromTop = ball.y + BALL.size / 2 < hit.y + BLOCK.height / 2;
+    ball.y = fromTop ? hit.y - BALL.size : hit.y + BLOCK.height;
+    ball.vy = Math.abs(ball.vy) * (fromTop ? -1 : 1);
+  }
+}
+
 function updateBall(dt) {
   const ball = state.ball;
   ball.x += ball.vx * dt;
@@ -97,6 +137,7 @@ function updateBall(dt) {
   }
 
   bounceOnPaddle();
+  bounceOnBlocks();
 
   if (ball.y > CANVAS_HEIGHT) {
     state.status = "ready";
