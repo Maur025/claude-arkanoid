@@ -22,12 +22,37 @@ const state = {
   blocks: [], // { x, y, color, alive }
 };
 
+const keys = { left: false, right: false };
+
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
 let lastTime = null;
 
-function update(dt) {}
+function movePaddle(x) {
+  state.paddle.x = Math.max(0, Math.min(x, CANVAS_WIDTH - PADDLE.width));
+}
+
+function setKey(event, pressed) {
+  if (event.code === "ArrowLeft") keys.left = pressed;
+  else if (event.code === "ArrowRight") keys.right = pressed;
+  else return;
+
+  event.preventDefault();
+}
+
+document.addEventListener("keydown", (event) => setKey(event, true));
+document.addEventListener("keyup", (event) => setKey(event, false));
+
+canvas.addEventListener("mousemove", (event) => {
+  const mouseX = event.clientX - canvas.getBoundingClientRect().left;
+  movePaddle(mouseX - PADDLE.width / 2);
+});
+
+function update(dt) {
+  const direction = keys.right - keys.left;
+  movePaddle(state.paddle.x + direction * PADDLE.speed * dt);
+}
 
 function draw() {
   ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
