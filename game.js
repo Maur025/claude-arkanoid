@@ -33,6 +33,44 @@ function movePaddle(x) {
   state.paddle.x = Math.max(0, Math.min(x, CANVAS_WIDTH - PADDLE.width));
 }
 
+function stickBall() {
+  state.ball.x = state.paddle.x + (PADDLE.width - BALL.size) / 2;
+  state.ball.y = PADDLE.y - BALL.size;
+  state.ball.vx = 0;
+  state.ball.vy = 0;
+}
+
+function launchBall() {
+  const side = Math.random() < 0.5 ? -1 : 1;
+  state.ball.vx = side * BALL.speed * Math.sin(LAUNCH_ANGLE);
+  state.ball.vy = -BALL.speed * Math.cos(LAUNCH_ANGLE);
+  state.status = "playing";
+}
+
+function updateBall(dt) {
+  const ball = state.ball;
+  ball.x += ball.vx * dt;
+  ball.y += ball.vy * dt;
+
+  if (ball.x < 0) {
+    ball.x = 0;
+    ball.vx = Math.abs(ball.vx);
+  } else if (ball.x > CANVAS_WIDTH - BALL.size) {
+    ball.x = CANVAS_WIDTH - BALL.size;
+    ball.vx = -Math.abs(ball.vx);
+  }
+
+  if (ball.y < 0) {
+    ball.y = 0;
+    ball.vy = Math.abs(ball.vy);
+  }
+
+  if (ball.y > CANVAS_HEIGHT) {
+    state.status = "ready";
+    stickBall();
+  }
+}
+
 function setKey(event, pressed) {
   if (event.code === "ArrowLeft") keys.left = pressed;
   else if (event.code === "ArrowRight") keys.right = pressed;
@@ -41,7 +79,15 @@ function setKey(event, pressed) {
   event.preventDefault();
 }
 
-document.addEventListener("keydown", (event) => setKey(event, true));
+document.addEventListener("keydown", (event) => {
+  if (event.code === "Space") {
+    event.preventDefault();
+    if (!event.repeat && state.status === "ready") launchBall();
+    return;
+  }
+
+  setKey(event, true);
+});
 document.addEventListener("keyup", (event) => setKey(event, false));
 
 canvas.addEventListener("mousemove", (event) => {
@@ -52,11 +98,15 @@ canvas.addEventListener("mousemove", (event) => {
 function update(dt) {
   const direction = keys.right - keys.left;
   movePaddle(state.paddle.x + direction * PADDLE.speed * dt);
+
+  if (state.status === "ready") stickBall();
+  else if (state.status === "playing") updateBall(dt);
 }
 
 function draw() {
   ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
   drawSprite(ctx, "paddle", state.paddle.x, PADDLE.y, PADDLE.width, PADDLE.height);
+  drawSprite(ctx, "ball", state.ball.x, state.ball.y, BALL.size, BALL.size);
 }
 
 function loop(time) {
