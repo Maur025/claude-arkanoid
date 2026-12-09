@@ -40,7 +40,12 @@ function createBlocks() {
   );
 }
 
+function isGameOver() {
+  return state.status === "won" || state.status === "lost";
+}
+
 function movePaddle(x) {
+  if (isGameOver()) return;
   state.paddle.x = Math.max(0, Math.min(x, CANVAS_WIDTH - PADDLE.width));
 }
 
@@ -49,6 +54,15 @@ function stickBall() {
   state.ball.y = PADDLE.y - BALL.size;
   state.ball.vx = 0;
   state.ball.vy = 0;
+}
+
+function resetGame() {
+  state.status = "ready";
+  state.score = 0;
+  state.lives = INITIAL_LIVES;
+  state.paddle.x = (CANVAS_WIDTH - PADDLE.width) / 2;
+  state.blocks = createBlocks();
+  stickBall();
 }
 
 function launchBall() {
@@ -106,6 +120,7 @@ function bounceOnBlocks() {
   if (!hit) return;
   hit.alive = false;
   state.score += POINTS_PER_BLOCK;
+  if (state.blocks.every((block) => !block.alive)) state.status = "won";
 
   const ball = state.ball;
   if (hitOverlap.x < hitOverlap.y) {
@@ -142,8 +157,12 @@ function updateBall(dt) {
 
   if (ball.y > CANVAS_HEIGHT) {
     state.lives -= 1;
-    state.status = "ready";
-    stickBall();
+    if (state.lives === 0) {
+      state.status = "lost";
+    } else {
+      state.status = "ready";
+      stickBall();
+    }
   }
 }
 
@@ -158,7 +177,9 @@ function setKey(event, pressed) {
 document.addEventListener("keydown", (event) => {
   if (event.code === "Space") {
     event.preventDefault();
-    if (!event.repeat && state.status === "ready") launchBall();
+    if (event.repeat) return;
+    if (state.status === "ready") launchBall();
+    else if (isGameOver()) resetGame();
     return;
   }
 
@@ -189,6 +210,18 @@ function drawHud() {
   ctx.fillText(`Vidas: ${state.lives}`, CANVAS_WIDTH - 16, 16);
 }
 
+function drawEndScreen() {
+  const centerX = CANVAS_WIDTH / 2;
+  ctx.fillStyle = "#fff";
+  ctx.textBaseline = "top";
+  ctx.textAlign = "center";
+  ctx.font = "48px monospace";
+  ctx.fillText(state.status === "won" ? "¡Ganaste!" : "Perdiste", centerX, 310);
+  ctx.font = "20px monospace";
+  ctx.fillText(`Puntos: ${state.score}`, centerX, 380);
+  ctx.fillText("Presiona Espacio para reiniciar", centerX, 420);
+}
+
 function draw() {
   ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
   for (const block of state.blocks) {
@@ -197,7 +230,9 @@ function draw() {
   }
   drawSprite(ctx, "paddle", state.paddle.x, PADDLE.y, PADDLE.width, PADDLE.height);
   drawSprite(ctx, "ball", state.ball.x, state.ball.y, BALL.size, BALL.size);
-  drawHud();
+
+  if (isGameOver()) drawEndScreen();
+  else drawHud();
 }
 
 function loop(time) {
@@ -209,5 +244,5 @@ function loop(time) {
   requestAnimationFrame(loop);
 }
 
-state.blocks = createBlocks();
+resetGame();
 loadSpritesheet(() => requestAnimationFrame(loop));
