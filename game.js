@@ -105,6 +105,7 @@ function bounceOnBlocks() {
 
   if (!hit) return;
   hit.alive = false;
+  state.score += POINTS_PER_BLOCK;
 
   const ball = state.ball;
   if (hitOverlap.x < hitOverlap.y) {
@@ -140,6 +141,7 @@ function updateBall(dt) {
   bounceOnBlocks();
 
   if (ball.y > CANVAS_HEIGHT) {
+    state.lives -= 1;
     state.status = "ready";
     stickBall();
   }
@@ -177,6 +179,16 @@ function update(dt) {
   else if (state.status === "playing") updateBall(dt);
 }
 
+function drawHud() {
+  ctx.fillStyle = "#fff";
+  ctx.font = "20px monospace";
+  ctx.textBaseline = "top";
+  ctx.textAlign = "left";
+  ctx.fillText(`Puntos: ${state.score}`, 16, 16);
+  ctx.textAlign = "right";
+  ctx.fillText(`Vidas: ${state.lives}`, CANVAS_WIDTH - 16, 16);
+}
+
 function draw() {
   ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
   for (const block of state.blocks) {
@@ -185,6 +197,7 @@ function draw() {
   }
   drawSprite(ctx, "paddle", state.paddle.x, PADDLE.y, PADDLE.width, PADDLE.height);
   drawSprite(ctx, "ball", state.ball.x, state.ball.y, BALL.size, BALL.size);
+  drawHud();
 }
 
 function loop(time) {
