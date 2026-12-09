@@ -47,6 +47,26 @@ function launchBall() {
   state.status = "playing";
 }
 
+function bounceOnPaddle() {
+  const ball = state.ball;
+  const paddleX = state.paddle.x;
+  const touching =
+    ball.x < paddleX + PADDLE.width &&
+    ball.x + BALL.size > paddleX &&
+    ball.y < PADDLE.y + PADDLE.height &&
+    ball.y + BALL.size > PADDLE.y;
+
+  if (ball.vy <= 0 || !touching) return;
+
+  // -1 en el extremo izquierdo, 0 en el centro, 1 en el extremo derecho
+  const offset = (ball.x + BALL.size / 2 - (paddleX + PADDLE.width / 2)) / (PADDLE.width / 2);
+  const angle = Math.max(-1, Math.min(offset, 1)) * MAX_BOUNCE_ANGLE;
+
+  ball.y = PADDLE.y - BALL.size;
+  ball.vx = BALL.speed * Math.sin(angle);
+  ball.vy = -BALL.speed * Math.cos(angle);
+}
+
 function updateBall(dt) {
   const ball = state.ball;
   ball.x += ball.vx * dt;
@@ -64,6 +84,8 @@ function updateBall(dt) {
     ball.y = 0;
     ball.vy = Math.abs(ball.vy);
   }
+
+  bounceOnPaddle();
 
   if (ball.y > CANVAS_HEIGHT) {
     state.status = "ready";
