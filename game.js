@@ -206,8 +206,16 @@ function drawHud() {
   ctx.textBaseline = "top";
   ctx.textAlign = "left";
   ctx.fillText(`Puntos: ${state.score}`, 16, 16);
-  ctx.textAlign = "right";
-  ctx.fillText(`Vidas: ${state.lives}`, CANVAS_WIDTH - 16, 16);
+  drawLives();
+}
+
+function drawLives() {
+  const size = 18;
+  const gap = 6;
+  for (let i = 0; i < state.lives; i++) {
+    const x = CANVAS_WIDTH - 16 - size - i * (size + gap);
+    drawSprite(ctx, "ball", x, 16, size, size);
+  }
 }
 
 function drawEndScreen() {
