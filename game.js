@@ -196,12 +196,19 @@ canvas.addEventListener("mousemove", (event) => {
   movePaddle(mouseX - PADDLE.width / 2);
 });
 
+function updateExplosions(dt) {
+  for (const explosion of state.explosions) explosion.elapsed += dt * 1000;
+  state.explosions = state.explosions.filter((explosion) => explosion.elapsed < EXPLOSION_DURATION);
+}
+
 function update(dt) {
   const direction = keys.right - keys.left;
   movePaddle(state.paddle.x + direction * PADDLE.speed * dt);
 
   if (state.status === "ready") stickBall();
   else if (state.status === "playing") updateBall(dt);
+
+  if (!isGameOver()) updateExplosions(dt);
 }
 
 function drawHud() {
