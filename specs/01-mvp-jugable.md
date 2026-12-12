@@ -1,6 +1,6 @@
 # SPEC 01 — MVP jugable de Arkanoid
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** Ninguna
 > **Fecha:** 2026-12-08
 > **Objetivo:** Crear un Arkanoid de un solo nivel en el navegador, con paleta, bola, bloques, vidas, puntos y final de partida.
@@ -111,25 +111,25 @@ Textos en pantalla:
 
 ## Criterios de aceptación
 
-- [ ] El juego abre con doble clic en `index.html`, sin errores en consola.
-- [ ] El canvas mide 800x600 y está centrado.
-- [ ] Al cargar se ven 60 bloques, la paleta, la bola sobre ella, `Puntos: 0` y `Vidas: 3`.
-- [ ] Las flechas izquierda y derecha mueven la paleta.
-- [ ] El ratón mueve la paleta.
-- [ ] La paleta no sale del canvas con ninguno de los dos controles.
-- [ ] Antes de lanzar, la bola se mueve junto con la paleta.
-- [ ] Espacio lanza la bola.
-- [ ] El clic no lanza la bola.
-- [ ] La bola rebota en las paredes y en el techo.
-- [ ] Un impacto en la mitad izquierda de la paleta envía la bola hacia la izquierda.
-- [ ] Un impacto en la mitad derecha de la paleta envía la bola hacia la derecha.
-- [ ] Romper un bloque lo elimina, suma exactamente 10 puntos y hace rebotar la bola.
-- [ ] Al caer la bola se resta 1 vida y la bola vuelve a la paleta.
-- [ ] Al caer la bola, los bloques rotos siguen rotos y los puntos se conservan.
-- [ ] Perder la tercera vida muestra `Perdiste`.
-- [ ] Romper los 60 bloques muestra `¡Ganaste!` con 600 puntos.
-- [ ] Espacio en la pantalla final restaura 60 bloques, 3 vidas y 0 puntos, con la bola en la paleta.
-- [ ] `assets/` no tiene cambios.
+- [x] El juego abre con doble clic en `index.html`, sin errores en consola.
+- [x] El canvas mide 800x600 y está centrado.
+- [x] Al cargar se ven 60 bloques, la paleta, la bola sobre ella, `Puntos: 0` y `Vidas: 3`.
+- [x] Las flechas izquierda y derecha mueven la paleta.
+- [x] El ratón mueve la paleta.
+- [x] La paleta no sale del canvas con ninguno de los dos controles.
+- [x] Antes de lanzar, la bola se mueve junto con la paleta.
+- [x] Espacio lanza la bola.
+- [x] El clic no lanza la bola.
+- [x] La bola rebota en las paredes y en el techo.
+- [x] Un impacto en la mitad izquierda de la paleta envía la bola hacia la izquierda.
+- [x] Un impacto en la mitad derecha de la paleta envía la bola hacia la derecha.
+- [x] Romper un bloque lo elimina, suma exactamente 10 puntos y hace rebotar la bola.
+- [x] Al caer la bola se resta 1 vida y la bola vuelve a la paleta.
+- [x] Al caer la bola, los bloques rotos siguen rotos y los puntos se conservan.
+- [x] Perder la tercera vida muestra `Perdiste`.
+- [x] Romper los 60 bloques muestra `¡Ganaste!` con 600 puntos.
+- [x] Espacio en la pantalla final restaura 60 bloques, 3 vidas y 0 puntos, con la bola en la paleta.
+- [x] `assets/` no tiene cambios.
 
 ## Decisiones
 
