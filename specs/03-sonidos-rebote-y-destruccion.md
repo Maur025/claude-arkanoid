@@ -1,6 +1,6 @@
 # SPEC 03 — Sonidos de rebote y destrucción de bloques
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-12
 > **Objetivo:** Reproducir un sonido cuando la bola rebota en la paleta o en las paredes y otro cuando destruye un bloque, sin cambiar la mecánica del juego.
@@ -65,17 +65,17 @@ Reglas:
 
 ## Criterios de aceptación
 
-- [ ] El juego abre con doble clic en `index.html`, sin errores en consola.
-- [ ] Al rebotar en la paleta suena `ball-bounce.mp3` una vez.
-- [ ] Al rebotar en la pared izquierda suena `ball-bounce.mp3` una vez.
-- [ ] Al rebotar en la pared derecha suena `ball-bounce.mp3` una vez.
-- [ ] Al rebotar en el techo suena `ball-bounce.mp3` una vez.
-- [ ] Al romper un bloque suena `break-sound.mp3` y no suena `ball-bounce.mp3`.
-- [ ] El sonido de rotura empieza cuando aparece la explosión.
-- [ ] Al romper bloques muy seguidos, cada sonido se oye completo.
-- [ ] Romper el último bloque suena igual que los demás.
-- [ ] No suena nada al cargar, al lanzar la bola, al mover la paleta, al perder una vida ni al reiniciar.
-- [ ] `index.html`, `style.css` y `assets/` no tienen cambios.
+- [x] El juego abre con doble clic en `index.html`, sin errores en consola.
+- [x] Al rebotar en la paleta suena `ball-bounce.mp3` una vez.
+- [x] Al rebotar en la pared izquierda suena `ball-bounce.mp3` una vez.
+- [x] Al rebotar en la pared derecha suena `ball-bounce.mp3` una vez.
+- [x] Al rebotar en el techo suena `ball-bounce.mp3` una vez.
+- [x] Al romper un bloque suena `break-sound.mp3` y no suena `ball-bounce.mp3`.
+- [x] El sonido de rotura empieza cuando aparece la explosión.
+- [x] Al romper bloques muy seguidos, cada sonido se oye completo.
+- [x] Romper el último bloque suena igual que los demás.
+- [x] No suena nada al cargar, al lanzar la bola, al mover la paleta, al perder una vida ni al reiniciar.
+- [x] `index.html`, `style.css` y `assets/` no tienen cambios.
 
 ## Decisiones
 
