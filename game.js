@@ -124,7 +124,6 @@ function bounceOnBlocks() {
   hit.alive = false;
   state.explosions.push({ x: hit.x, y: hit.y, color: hit.color, elapsed: 0 });
   state.score += POINTS_PER_BLOCK;
-  if (state.blocks.every((block) => !block.alive)) state.status = "won";
 
   const ball = state.ball;
   if (hitOverlap.x < hitOverlap.y) {
@@ -209,6 +208,14 @@ function update(dt) {
   else if (state.status === "playing") updateBall(dt);
 
   if (!isGameOver()) updateExplosions(dt);
+
+  if (
+    state.status === "playing" &&
+    state.explosions.length === 0 &&
+    state.blocks.every((block) => !block.alive)
+  ) {
+    state.status = "won";
+  }
 }
 
 function drawHud() {
