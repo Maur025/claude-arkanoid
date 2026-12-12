@@ -98,6 +98,7 @@ function bounceOnPaddle() {
     ball.y + BALL.size > PADDLE.y;
 
   if (ball.vy <= 0 || !touching) return;
+  playSound(SOUNDS.bounce);
 
   // -1 en el extremo izquierdo, 0 en el centro, 1 en el extremo derecho
   const offset = (ball.x + BALL.size / 2 - (paddleX + PADDLE.width / 2)) / (PADDLE.width / 2);
