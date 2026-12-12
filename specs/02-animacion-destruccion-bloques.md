@@ -1,6 +1,6 @@
 # SPEC 02 — Animación de destrucción de bloques
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-12
 > **Objetivo:** Mostrar una animación de explosión de 4 frames en el lugar de cada bloque destruido, sin cambiar la mecánica del juego.
@@ -67,20 +67,20 @@ Reglas:
 
 ## Criterios de aceptación
 
-- [ ] El juego abre sin errores en consola.
-- [ ] Al romper un bloque aparece una animación de explosión en su posición.
-- [ ] La explosión tiene el color del bloque roto, una prueba por cada una de las 6 filas.
-- [ ] La animación muestra 4 frames distintos en orden.
-- [ ] La animación dura 150 ms y luego desaparece.
-- [ ] La explosión mide 64x32, igual que el bloque.
-- [ ] Los puntos suben 10 en el momento del impacto, no al terminar la animación.
-- [ ] La bola rebota en el momento del impacto y no choca con la explosión.
-- [ ] Se pueden ver varias explosiones a la vez si se rompen bloques en frames seguidos.
-- [ ] Al romper el último bloque se ve la animación completa antes de `¡Ganaste!`.
-- [ ] `¡Ganaste!` sigue mostrando 600 puntos.
-- [ ] Reiniciar con Espacio deja `state.explosions` vacío y 60 bloques.
-- [ ] Si la bola cae mientras hay una explosión activa, se resta 1 vida y no quedan restos visuales tras reiniciar.
-- [ ] `index.html`, `style.css` y `assets/` no tienen cambios.
+- [x] El juego abre sin errores en consola.
+- [x] Al romper un bloque aparece una animación de explosión en su posición.
+- [x] La explosión tiene el color del bloque roto, una prueba por cada una de las 6 filas.
+- [x] La animación muestra 4 frames distintos en orden.
+- [x] La animación dura 150 ms y luego desaparece.
+- [x] La explosión mide 64x32, igual que el bloque.
+- [x] Los puntos suben 10 en el momento del impacto, no al terminar la animación.
+- [x] La bola rebota en el momento del impacto y no choca con la explosión.
+- [x] Se pueden ver varias explosiones a la vez si se rompen bloques en frames seguidos.
+- [x] Al romper el último bloque se ve la animación completa antes de `¡Ganaste!`.
+- [x] `¡Ganaste!` sigue mostrando 600 puntos.
+- [x] Reiniciar con Espacio deja `state.explosions` vacío y 60 bloques.
+- [x] Si la bola cae mientras hay una explosión activa, se resta 1 vida y no quedan restos visuales tras reiniciar.
+- [x] `index.html`, `style.css` y `assets/` no tienen cambios.
 
 ## Decisiones
 
