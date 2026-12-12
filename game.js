@@ -14,6 +14,11 @@ const POINTS_PER_BLOCK = 10;
 const MAX_DT = 0.02; // segundos
 const EXPLOSION_FRAME_COUNT = 4; // igual que EXPLOSION_FRAMES[color].length
 
+const SOUNDS = {
+  bounce: new Audio("assets/sounds/ball-bounce.mp3"),
+  break: new Audio("assets/sounds/break-sound.mp3"),
+};
+
 const state = {
   status: "ready", // 'ready' | 'playing' | 'won' | 'lost'
   score: 0,
@@ -40,6 +45,14 @@ function createBlocks() {
       alive: true,
     })),
   );
+}
+
+// Reproduce una copia para que los sonidos puedan superponerse
+function playSound(sound) {
+  sound
+    .cloneNode()
+    .play()
+    .catch(() => {});
 }
 
 function isGameOver() {
