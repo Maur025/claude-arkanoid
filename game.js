@@ -122,6 +122,7 @@ function bounceOnBlocks() {
 
   if (!hit) return;
   hit.alive = false;
+  state.explosions.push({ x: hit.x, y: hit.y, color: hit.color, elapsed: 0 });
   state.score += POINTS_PER_BLOCK;
   if (state.blocks.every((block) => !block.alive)) state.status = "won";
 
