@@ -1,6 +1,6 @@
 # SPEC 03 — Sonidos de rebote y destrucción de bloques
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-12
 > **Objetivo:** Reproducir un sonido cuando la bola rebota en la paleta o en las paredes y otro cuando destruye un bloque, sin cambiar la mecánica del juego.
@@ -35,7 +35,10 @@ const SOUNDS = {
 
 // Reproduce una copia para que los sonidos puedan superponerse
 function playSound(sound) {
-  sound.cloneNode().play().catch(() => {});
+  sound
+    .cloneNode()
+    .play()
+    .catch(() => {});
 }
 ```
 
@@ -88,11 +91,11 @@ Reglas:
 
 ## Riesgos
 
-| Riesgo                                             | Mitigación                                                                      |
-| -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Riesgo                                             | Mitigación                                                                     |
+| -------------------------------------------------- | ------------------------------------------------------------------------------ |
 | El navegador bloquea el audio antes de interactuar | La bola solo se lanza con Espacio, así que ya hubo interacción. `catch` vacío. |
-| Un archivo de audio no carga                       | El juego continúa sin ese sonido.                                               |
-| El sonido se oye con retraso la primera vez        | Los audios se crean al cargar la página, antes de lanzar la bola.               |
+| Un archivo de audio no carga                       | El juego continúa sin ese sonido.                                              |
+| El sonido se oye con retraso la primera vez        | Los audios se crean al cargar la página, antes de lanzar la bola.              |
 
 ## Lo que **no** entra en esta spec
 
