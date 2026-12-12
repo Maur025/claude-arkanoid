@@ -157,6 +157,10 @@ function updateBall(dt) {
   ball.x += ball.vx * dt;
   ball.y += ball.vy * dt;
 
+  // Un solo sonido aunque toque pared y techo a la vez (esquina)
+  const hitWall = ball.x < 0 || ball.x > CANVAS_WIDTH - BALL.size || ball.y < 0;
+  if (hitWall) playSound(SOUNDS.bounce);
+
   if (ball.x < 0) {
     ball.x = 0;
     ball.vx = Math.abs(ball.vx);
