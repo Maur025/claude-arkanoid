@@ -12,6 +12,7 @@ const ROW_COLORS = ["red", "yellow", "green", "cyan", "magenta", "hotpink"];
 const INITIAL_LIVES = 3;
 const POINTS_PER_BLOCK = 10;
 const MAX_DT = 0.02; // segundos
+const EXPLOSION_FRAME_COUNT = 4; // igual que EXPLOSION_FRAMES[color].length
 
 const state = {
   status: "ready", // 'ready' | 'playing' | 'won' | 'lost'
@@ -20,6 +21,7 @@ const state = {
   paddle: { x: (CANVAS_WIDTH - PADDLE.width) / 2 },
   ball: { x: 0, y: 0, vx: 0, vy: 0 },
   blocks: [], // { x, y, color, alive }
+  explosions: [], // { x, y, color, elapsed } con elapsed en milisegundos
 };
 
 const keys = { left: false, right: false };
@@ -62,6 +64,7 @@ function resetGame() {
   state.lives = INITIAL_LIVES;
   state.paddle.x = (CANVAS_WIDTH - PADDLE.width) / 2;
   state.blocks = createBlocks();
+  state.explosions = [];
   stickBall();
 }
 
