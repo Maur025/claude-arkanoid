@@ -136,6 +136,7 @@ function bounceOnBlocks() {
   if (!hit) return;
   hit.alive = false;
   state.explosions.push({ x: hit.x, y: hit.y, color: hit.color, elapsed: 0 });
+  playSound(SOUNDS.break);
   state.score += POINTS_PER_BLOCK;
 
   const ball = state.ball;
