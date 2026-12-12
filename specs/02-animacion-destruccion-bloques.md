@@ -1,6 +1,6 @@
 # SPEC 02 — Animación de destrucción de bloques
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-12
 > **Objetivo:** Mostrar una animación de explosión de 4 frames en el lugar de cada bloque destruido, sin cambiar la mecánica del juego.
